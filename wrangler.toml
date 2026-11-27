@@ -1,0 +1,23 @@
+# Cloudflare Pages project. Static site from dist/, API from functions/.
+name = "raise-maths"
+pages_build_output_dir = "dist"
+compatibility_date = "2025-09-01"
+
+[vars]
+ANTHROPIC_MODEL = "claude-sonnet-5-5"
+AI_DAILY_LIMIT = "40"            # AI calls per Pro user per day
+AI_FREE_DAILY_LIMIT = "10"       # AI calls per free user per day
+POLAR_SERVER = "sandbox"         # payments in test mode; "production" takes real money (docs/PAYMENTS.md)
+AI_NETWORK_DAILY_LIMIT = "200"   # AI calls per network (IP address, or IPv6 /64) per day
+AI_GLOBAL_DAILY_LIMIT = "2000"   # AI calls per day for everyone together: a ceiling on the bill
+# SUPABASE_URL and SUPABASE_ANON_KEY can go here too (they are public); the secrets go in the dashboard:
+#   ANTHROPIC_API_KEY, SUPABASE_SERVICE_ROLE_KEY, SESSION_SECRET (32+ random characters; signs the 7-day sessions),
+#   POLAR_ACCESS_TOKEN, POLAR_WEBHOOK_SECRET. Polar product ids (POLAR_PRODUCT_PRO_MONTH, _PRO_YEAR, _COHORT) can go here or there.
+
+# Rate-limit counters for every /api route (policies: functions/_lib/limits.ts). Create the database, put its id here,
+# then apply the schema: npx wrangler d1 migrations apply raise-maths --remote
+[[d1_databases]]
+binding = "DB"
+database_name = "raise-maths"
+database_id = "REPLACE_WITH_YOUR_D1_DATABASE_ID"
+migrations_dir = "d1/migrations"

@@ -1,0 +1,129 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* One palette, used everywhere: night (dark sections), white/near-white (light sections), royal blue (actions, charts),
+   a light blue (secondary chart series, chips), mint (good numbers only), amber/red (warnings only). No other hues. */
+@layer base {
+  /* Light, airy fintech page: near-white ground, navy text, royal blue as the one action colour, pastel orbit chips. */
+  :root {
+    --background: 228 30% 98.5%;
+    --foreground: 230 35% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 230 35% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 230 35% 11%;
+    --primary: 229 87% 54%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 228 45% 96%;
+    --secondary-foreground: 230 35% 11%;
+    --muted: 228 45% 96%;
+    --muted-foreground: 230 14% 42%;
+    --accent: 228 45% 96%;
+    --accent-foreground: 230 35% 11%;
+    --destructive: 357 65% 43%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 225 25% 91%;
+    --input: 226 30% 86%;
+    --ring: 229 87% 54%;
+    --radius: 1rem;
+
+    --glow: 0 0% 100%;
+    --soft: 225 35% 96.5%;
+    --line: 225 25% 91%;
+    --ink: 229 87% 54%;
+    --ink-fg: 0 0% 100%;
+    --navy: 230 34% 11%;
+    --night: 230 32% 7%;
+    --brand-violet: 226 95% 74%;
+    --brand-blue: 229 87% 54%;
+    --brand-mint: 140 59% 62%;
+    --brand-mint-ink: 141 68% 13%;
+    --brand-navy: 230 34% 16%;
+    --sky: 228 100% 94%;
+    --peach: 40 100% 92%;
+    --amber: 43 100% 66%;
+    --ok: 152 74% 27%;
+    --ok-soft: 145 60% 93%;
+    --warn: 32 95% 33%;
+    --warn-soft: 40 100% 94%;
+    --bad: 357 65% 43%;
+    --bad-soft: 0 85% 96%;
+    color-scheme: light;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-family: "Geist Variable", "Geist", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-feature-settings: "ss01", "cv11";
+    font-variant-numeric: tabular-nums;
+  }
+  h1, h2, h3 { text-wrap: balance; letter-spacing: -0.03em; }
+  :focus-visible { outline: 2px solid hsl(var(--ring)); outline-offset: 3px; }
+}
+
+@layer components {
+  .gutter {
+    max-width: 1160px; margin-inline: auto;
+    padding-left: max(20px, env(safe-area-inset-left, 0px));
+    padding-right: max(20px, env(safe-area-inset-right, 0px));
+  }
+  .hero-glow {
+    background:
+      radial-gradient(40% 55% at 82% 40%, hsl(var(--sky)) 0%, transparent 70%),
+      radial-gradient(30% 40% at 68% 85%, hsl(140 70% 92%) 0%, transparent 70%),
+      radial-gradient(30% 40% at 10% 10%, hsl(var(--peach) / .55) 0%, transparent 70%),
+      radial-gradient(circle at 1px 1px, hsl(var(--line)) 1px, transparent 0) 0 0 / 22px 22px,
+      hsl(var(--card));
+  }
+  .band { background: hsl(var(--card)); border-block: 1px solid hsl(var(--line)); }
+  .lift { border: 1px solid hsl(var(--line)); box-shadow: 0 1px 1px hsl(230 34% 11% / .03), 0 2px 4px hsl(230 34% 11% / .03), 0 16px 40px -20px hsl(230 34% 11% / .14); }
+  .marker { background: linear-gradient(transparent 62%, hsl(var(--brand-mint) / .55) 62%, hsl(var(--brand-mint) / .55) 92%, transparent 92%); padding-inline: .06em; }
+  .kicker { @apply font-mono text-[12px] font-medium uppercase tracking-[0.14em] text-brand-blue; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .float { animation: float 6s ease-in-out infinite; }
+  .float:nth-child(2n) { animation-delay: -2s; }
+  .float:nth-child(3n) { animation-delay: -4s; }
+  @keyframes float { 0%, 100% { translate: 0 0; } 50% { translate: 0 -6px; } }
+  .anim-w { transition: width .3s ease, left .3s ease; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-draw { stroke-dasharray: 1; stroke-dashoffset: 1; animation: draw 1.4s cubic-bezier(.3,.7,.2,1) forwards; }
+  .hero-fade { opacity: 0; animation: fadein .9s .5s ease forwards; }
+  .hero-pop { animation: pop .7s .9s cubic-bezier(.2,.9,.3,1.2) both; }
+  @keyframes draw { to { stroke-dashoffset: 0; } }
+  @keyframes fadein { to { opacity: 1; } }
+  @keyframes pop { from { opacity: 0; translate: 0 12px; scale: .96; } to { opacity: 1; translate: 0 0; scale: 1; } }
+}
+
+/* ------------------------------------------------------------------ playful chrome
+   Springs live on the chrome only (nav, menu, buttons, tiles): one small overshoot, settled in ~0.4s.
+   Numbers, charts and tables never bounce. Reduced motion: no transforms at all, colours still change. */
+.rm-item { position: relative; isolation: isolate; transition: transform .18s ease; }
+.rm-item::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: 999px; background: hsl(var(--sky) / .9);
+  opacity: 0; transform: scale(.55); transition: transform .38s cubic-bezier(.34,1.56,.64,1), opacity .18s ease; }
+.rm-item:hover::before, .rm-item:focus-visible::before, .rm-item[aria-expanded="true"]::before, .rm-item[aria-current="true"]::before { opacity: 1; transform: scale(1); }
+.rm-item:active { transform: scale(.96); }
+.rm-cta { transition: transform .38s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease, filter .2s ease; }
+.rm-cta:hover { box-shadow: 0 14px 30px -12px hsl(229 87% 50% / .7); }
+.rm-cta:active { transform: scale(.96); }
+.rm-menu { transform-origin: 18% 0; }
+.rm-chev { transition: transform .38s cubic-bezier(.34,1.56,.64,1); }
+.rm-tile { transition: transform .4s cubic-bezier(.34,1.56,.64,1), box-shadow .3s ease, border-color .2s ease; }
+@media (prefers-reduced-motion: no-preference) {
+  .rm-cta:hover { animation: rm-wobble .42s ease-out; }
+  .rm-menu { animation: rm-pop .42s cubic-bezier(.34,1.56,.64,1); }
+  .rm-tile:hover { transform: translateY(-6px) rotate(-.5deg); box-shadow: 0 30px 60px -30px hsl(230 34% 11% / .35); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rm-item::before, .rm-tile, .rm-cta, .rm-chev, .rm-item { transition: opacity .15s ease, background-color .15s ease; transform: none !important; }
+}
+@keyframes rm-wobble { 0% { transform: rotate(0) scale(1); } 35% { transform: rotate(-2.5deg) scale(1.05); } 70% { transform: rotate(1.2deg) scale(1.02); } 100% { transform: rotate(0) scale(1); } }
+@keyframes rm-pop { from { opacity: 0; transform: scale(.94) translateY(-8px); } to { opacity: 1; transform: none; } }

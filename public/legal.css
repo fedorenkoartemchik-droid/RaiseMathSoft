@@ -1,0 +1,7 @@
+:root{--bg:#f9fafd;--fg:#0e1a3a;--muted:#5a6280;--line:#e2e6f0;--blue:#2f55f2}
+@media (prefers-color-scheme:dark){:root{--bg:#0b0f1c;--fg:#eef0f6;--muted:#a3a9bd;--line:#232a40;--blue:#7d95ff}}
+body{margin:0;background:var(--bg);color:var(--fg);font:400 16px/1.65 Geist,system-ui,sans-serif}
+main{max-width:68ch;margin:0 auto;padding:56px max(20px,env(safe-area-inset-left,0px)) 80px max(20px,env(safe-area-inset-right,0px))}
+h1{font-size:40px;line-height:1.05;letter-spacing:-.035em;margin:0 0 8px}h2{font-size:20px;letter-spacing:-.02em;margin:36px 0 8px}
+p,li{color:var(--fg)}small,.muted{color:var(--muted)}a{color:var(--blue)}ul{padding-left:20px}
+.back{display:inline-block;margin-bottom:28px;font-weight:600;text-decoration:none}
